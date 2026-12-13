@@ -135,7 +135,7 @@ app.post('/endpoints', requireApiKey, wrap(async (req, res) => {
 
 app.get('/endpoints', requireApiKey, wrap(async (req, res) => {
   const { rows } = await db.query(
-    'SELECT id, url, created_at FROM endpoints WHERE user_id = $1 ORDER BY id',
+    'SELECT id, url, created_at AS "createdAt" FROM endpoints WHERE user_id = $1 ORDER BY id',
     [req.userId]
   );
   res.json({ endpoints: rows });
