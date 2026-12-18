@@ -13,9 +13,9 @@ const STATUSES = ['pending', 'in_progress', 'delivered', 'failed'];
 router.get('/deliveries', requireApiKey, wrap(async (req, res) => {
   const { status, eventId } = req.query;
 
-  const limit = req.query.limit = undefined ? 100:Number(req.limit.query);
+  const limit = req.query.limit === undefined ? 100:Number(req.query.limit);
   if(!Number.isInteger(limit)|| 1>limit||500<limit){
-    return res.status(400).json({ error: 'Limit must be a number ans should be under 100' });
+    return res.status(400).json({ error: 'Limit must be a number ans should be under 500' });
   }
   if (status !== undefined && !STATUSES.includes(status)) {
     return res.status(400).json({ error: `status must be one of: ${STATUSES.join(', ')}` });
