@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "scripts": {
     "start":"node --env-file=.env src/server.js",
-    "test": "node --watch --env-file=.env src/server.js"
+    "dev": "node --watch --env-file=.env src/server.js"
   },
   "keywords": [],
   "author": "",
